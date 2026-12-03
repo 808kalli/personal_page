@@ -103,9 +103,11 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: 1fr auto;
   gap: 12px 32px;
   align-items: start;
-  cursor: pointer;
+  cursor: default;
   transition: all 0.25s ease;
 }
+.exp-entry[onclick] { cursor: pointer; }
+.exp-skills.tools { justify-content: flex-start; max-width: 900px; }
 
 .exp-entry:hover {
   border-color: var(--accent);
@@ -312,39 +314,66 @@ a { color: inherit; text-decoration: none; }
 <div class="page-header">
   <a href="index.html" class="back-link">← back to main</a>
   <h1 class="page-title">Experience</h1>
-  <p class="page-subtitle">Work, research roles, and team projects. Click an entry for details, and see the <a href="blog.html">blog</a> for personal project writeups.</p>
+  <p class="page-subtitle">Research roles, internships, and team projects. See the <a href="blog.html">blog</a> for personal project writeups.</p>
 </div>
 
 <div class="section-label">Positions & internships</div>
 <div class="exp-list">
 
-  <div class="exp-entry" onclick="openModal('modal-isense')">
+  <div class="exp-entry">
+    <div class="exp-entry-left">
+      <h4>Research Assistant</h4>
+      <div class="exp-role">TU Darmstadt, PEARL Lab</div>
+      <p>Research on implicit world models and their interpretability for robotic policies.</p>
+    </div>
+    <div class="exp-entry-right">
+      <div class="exp-date">Oct 2026–Present</div>
+      <div class="exp-skills">
+        <span>World models</span><span>Interpretability</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-entry">
+    <div class="exp-entry-left">
+      <h4>AI Engineering Intern</h4>
+      <div class="exp-role">Tacit Analytics</div>
+      <p>Worked on agentic AI orchestration that transforms unstructured raw building data into structured information for efficient LLM querying and evidence-based answering.</p>
+    </div>
+    <div class="exp-entry-right">
+      <div class="exp-date">May–Aug 2026</div>
+      <div class="exp-skills">
+        <span>Agentic AI</span><span>LLMs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-entry" onclick="location.href='research.html'">
+    <div class="exp-entry-left">
+      <h4>Diploma Thesis</h4>
+      <div class="exp-role">NTUA, School of Electrical &amp; Computer Engineering</div>
+      <p>Developed a Teacher-Student knowledge distillation framework for VLA models, using contrastive learning to transfer rich representations from large-scale models into compact, deployable ones for real-time robotic control.</p>
+    </div>
+    <div class="exp-entry-right">
+      <div class="exp-date">2026</div>
+      <div class="exp-skills">
+        <span>VLA models</span><span>Distillation</span><span>Contrastive learning</span>
+      </div>
+      <div class="exp-open-hint">Publication ↗</div>
+    </div>
+  </div>
+
+  <div class="exp-entry">
     <div class="exp-entry-left">
       <h4>Robotics &amp; AI Engineering Intern</h4>
-      <div class="exp-role">I-SENSE Research Group — Athens, Greece</div>
-      <p>Built an interactive 3D semantic mapping system combining CLIP, SAM, and LiDAR SLAM with natural language querying.</p>
+      <div class="exp-role">I-SENSE Research Group</div>
+      <p>Built an interactive 3D semantic mapping system combining CLIP, SAM, and LiDAR SLAM for spatially-aware scene representations with natural language querying.</p>
     </div>
     <div class="exp-entry-right">
       <div class="exp-date">Mar–Aug 2025</div>
       <div class="exp-skills">
-        <span>Python</span><span>CLIP</span><span>SAM</span><span>ROS</span>
+        <span>CLIP</span><span>SAM</span><span>LiDAR SLAM</span>
       </div>
-      <div class="exp-open-hint">Details ↗</div>
-    </div>
-  </div>
-
-  <div class="exp-entry" onclick="openModal('modal-thesis')">
-    <div class="exp-entry-left">
-      <h4>Diploma Thesis Researcher</h4>
-      <div class="exp-role">NTUA — School of ECE</div>
-      <p>Distillation framework for VLA models benchmarked on LIBERO. Supervised by Prof. P. Tsanakas (NTUA) and Dr. V. Balntas (Oxford).</p>
-    </div>
-    <div class="exp-entry-right">
-      <div class="exp-date">2025–2026</div>
-      <div class="exp-skills">
-        <span>PyTorch</span><span>LoRA</span><span>CUDA</span>
-      </div>
-      <div class="exp-open-hint">Details ↗</div>
     </div>
   </div>
 
@@ -353,185 +382,40 @@ a { color: inherit; text-decoration: none; }
 <div class="section-label">Team projects & competitions</div>
 <div class="exp-list">
 
-  <div class="exp-entry" onclick="openModal('modal-ras')">
+  <div class="exp-entry">
     <div class="exp-entry-left">
-      <h4>IEEE NTUA Robotics and Automation Society (RAS)</h4>
-      <div class="exp-role">Member / Project Coordinator</div>
-      <p>Coordinated the Autonomous Driving Vehicle project and implemented YOLO-based traffic sign detection.</p>
+      <h4>IEEE NTUA RAS &amp; Bosch Future Mobility Challenge</h4>
+      <div class="exp-role">Autonomous driving</div>
+      <p>Developed control, computer vision, and data fusion modules for autonomous driving vehicles. Implemented classical and deep learning approaches for real-time perception on mobile agents.</p>
     </div>
     <div class="exp-entry-right">
-      <div class="exp-date">Mar 2022–Jun 2024</div>
+      <div class="exp-date">2022–2024</div>
       <div class="exp-skills">
-        <span>Python</span><span>YOLO</span><span>ROS</span>
+        <span>Control</span><span>Computer vision</span><span>Data fusion</span>
       </div>
-      <div class="exp-open-hint">Details ↗</div>
     </div>
   </div>
 
-  <div class="exp-entry" onclick="openModal('modal-bosch')">
+  <div class="exp-entry">
     <div class="exp-entry-left">
-      <h4>Bosch Future Mobility Challenge</h4>
-      <div class="exp-role">Competitor — Autonomous Driving</div>
-      <p>Developed control, CV, and sensor fusion modules for an autonomous vehicle in a competitive annual setting.</p>
-    </div>
-    <div class="exp-entry-right">
-      <div class="exp-date">Nov 2022–Jun 2024</div>
-      <div class="exp-skills">
-        <span>Python</span><span>C++</span><span>Sensor Fusion</span>
-      </div>
-      <div class="exp-open-hint">Details ↗</div>
-    </div>
-  </div>
-
-  <div class="exp-entry" onclick="openModal('modal-prom')">
-    <div class="exp-entry-left">
-      <h4>PROM Racing NTUA — Formula Student Driverless</h4>
-      <div class="exp-role">Software Member</div>
-      <p>Developed a custom SLAM algorithm in C for autonomous racecar navigation using camera and LiDAR data.</p>
+      <h4>PROM Racing NTUA (Formula Student)</h4>
+      <div class="exp-role">Autonomous racecar</div>
+      <p>Contributed to a custom SLAM algorithm in C for autonomous racecar navigation, integrating camera and LiDAR data for cone detection and mapping on unknown circuits.</p>
     </div>
     <div class="exp-entry-right">
       <div class="exp-date">Nov 2022–May 2023</div>
       <div class="exp-skills">
         <span>C</span><span>SLAM</span><span>LiDAR</span>
       </div>
-      <div class="exp-open-hint">Details ↗</div>
     </div>
   </div>
 
 </div>
 
-<!-- ── Modals ── -->
-
-<div class="modal-overlay" id="modal-isense" onclick="closeModalOnBg(event,'modal-isense')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-isense')">×</button>
-    <div class="modal-type">internship</div>
-    <h2>Robotics &amp; AI Engineering Intern</h2>
-    <div class="modal-org">I-SENSE Research Group — Athens, Greece</div>
-    <div class="modal-date">Mar – Aug 2025</div>
-    <hr class="modal-divider">
-    <div class="modal-body">
-      <p>
-        At I-SENSE I worked on an interactive 3D semantic mapping system that combines open-vocabulary vision models with classical LiDAR SLAM. The goal was to let a user query a reconstructed 3D environment using natural language — for example, "show me all chairs" — and get back color-coded 3D regions matching the description.
-      </p>
-      <p>
-        The pipeline runs CLIP and SAM on RGB images to generate segmentation masks with semantic embeddings, which are then associated with the 3D point cloud produced by the SLAM backend. Query-time retrieval uses cosine similarity between the query embedding and stored segment embeddings to rank and highlight regions in the 3D scene viewer.
-      </p>
-      <p>
-        This project gave me hands-on experience integrating large vision models into real-time robotic pipelines, dealing with latency constraints, and working with ROS and the full sensor stack (LiDAR + RGB-D camera).
-      </p>
-      <h4>Tools</h4>
-      <div class="modal-tech">
-        <span>Python</span><span>CLIP</span><span>SAM</span><span>LiDAR SLAM</span><span>ROS</span><span>OpenCV</span><span>Open3D</span>
-      </div>
-    </div>
-  </div>
+<div class="section-label">Tech & tools</div>
+<div class="exp-skills tools">
+  <span>Python</span><span>C++</span><span>C</span><span>MATLAB</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>ROS</span><span>CUDA</span><span>LaTeX</span><span>Autodesk Fusion 360</span>
 </div>
-
-<div class="modal-overlay" id="modal-thesis" onclick="closeModalOnBg(event,'modal-thesis')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-thesis')">×</button>
-    <div class="modal-type">research</div>
-    <h2>Diploma Thesis Researcher</h2>
-    <div class="modal-org">NTUA — School of ECE</div>
-    <div class="modal-date">2025 – 2026 · Supervised by Prof. P. Tsanakas (NTUA) and Dr. V. Balntas (Oxford)</div>
-    <hr class="modal-divider">
-    <div class="modal-body">
-      <p>
-        My diploma thesis focuses on making Vision-Language-Action (VLA) models practical for deployment on robotic hardware. These models are powerful generalists — they can follow language instructions across novel manipulation tasks — but their inference cost is prohibitive for real-time control.
-      </p>
-      <p>
-        I designed a teacher-student distillation framework where a compact student model learns from a large pre-trained VLA teacher through a combination of behavioural cloning on demonstration data and feature-level distillation at selected intermediate layers. LoRA-based fine-tuning keeps the adaptation computationally tractable.
-      </p>
-      <p>
-        Experiments on the LIBERO benchmark show that the student achieves competitive task success rates at significantly reduced inference cost. The work also surfaces interesting failure modes in distilled policies on long-horizon tasks, which I discuss in the thesis as directions for future work.
-      </p>
-      <h4>Tools</h4>
-      <div class="modal-tech">
-        <span>PyTorch</span><span>HuggingFace</span><span>LoRA</span><span>CUDA</span><span>LIBERO</span><span>LaTeX</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-ras" onclick="closeModalOnBg(event,'modal-ras')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-ras')">×</button>
-    <div class="modal-type">team project</div>
-    <h2>IEEE NTUA Robotics and Automation Society (RAS)</h2>
-    <div class="modal-org">Member / Project Coordinator</div>
-    <div class="modal-date">Mar 2022 – Jun 2024</div>
-    <hr class="modal-divider">
-    <div class="modal-body">
-      <p>
-        I joined IEEE RAS NTUA in my second year and eventually coordinated the Autonomous Driving Vehicle (ADV) project. The project's goal was to build a small-scale autonomous car capable of lane following, intersection handling, and traffic sign compliance.
-      </p>
-      <p>
-        My main technical contribution was implementing a real-time traffic sign detection and classification pipeline using YOLOv5, trained on a custom dataset we collected and annotated. The pipeline ran onboard and fed decisions into the vehicle's control stack via ROS topics.
-      </p>
-      <p>
-        I also contributed to RAS Academy, a semester-long robotics workshop series we ran for undergraduate students — writing tutorials, preparing hands-on exercises, and co-presenting sessions on computer vision and ROS fundamentals.
-      </p>
-      <h4>Tools</h4>
-      <div class="modal-tech">
-        <span>Python</span><span>YOLO</span><span>OpenCV</span><span>ROS</span><span>Control Theory</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-bosch" onclick="closeModalOnBg(event,'modal-bosch')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-bosch')">×</button>
-    <div class="modal-type">competition</div>
-    <h2>Bosch Future Mobility Challenge</h2>
-    <div class="modal-org">Competitor — Autonomous Driving</div>
-    <div class="modal-date">Nov 2022 – Jun 2024</div>
-    <hr class="modal-divider">
-    <div class="modal-body">
-      <p>
-        The Bosch Future Mobility Challenge is an annual university competition where teams build autonomous vehicles and compete on a standardised miniature track. I competed twice, in 2023 and 2024, as part of the NTUA team.
-      </p>
-      <p>
-        My contributions spanned the full stack: control algorithms (PID and model-based lateral control), sensor fusion for localization using a combination of camera odometry and IMU, and a deep learning pipeline for traffic sign recognition. In 2024 I took a more senior role, helping newer team members integrate their modules and debugging the full system under time pressure at the competition venue.
-      </p>
-      <p>
-        The competition is a demanding environment — live hardware, real track conditions, time-boxed debugging — and a good forcing function for writing robust, testable code.
-      </p>
-      <h4>Tools</h4>
-      <div class="modal-tech">
-        <span>Python</span><span>C++</span><span>Sensor Fusion</span><span>Computer Vision</span><span>Control Systems</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="modal-prom" onclick="closeModalOnBg(event,'modal-prom')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-prom')">×</button>
-    <div class="modal-type">team project</div>
-    <h2>PROM Racing NTUA — Formula Student Driverless</h2>
-    <div class="modal-org">Software Member</div>
-    <div class="modal-date">Nov 2022 – May 2023</div>
-    <hr class="modal-divider">
-    <div class="modal-body">
-      <p>
-        PROM Racing is NTUA's Formula Student team. I joined the driverless division and worked on the perception and mapping pipeline for autonomous lap completion on an unknown circuit marked by coloured cones.
-      </p>
-      <p>
-        The key challenge is that the vehicle has no prior map — it must detect cones with a camera and LiDAR, triangulate their positions, and build a local map on the fly while simultaneously estimating its own pose. I contributed to the SLAM backend, written in C for performance, focusing on the map update and loop closure components.
-      </p>
-      <p>
-        Working in a Formula Student team was a good introduction to writing low-level, performance-critical code under strict latency budgets, and to integrating software with real hardware in a competitive setting.
-      </p>
-      <h4>Tools</h4>
-      <div class="modal-tech">
-        <span>C</span><span>SLAM</span><span>LiDAR</span><span>Camera Fusion</span>
-      </div>
-    </div>
-  </div>
-</div>
-
 
 <script>
 function openModal(id) {
